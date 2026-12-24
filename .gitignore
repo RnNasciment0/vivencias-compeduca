@@ -1,0 +1,32 @@
+# Sistema Operacional e Editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Variáveis de ambiente e segredos
+.env
+*.local
+
+# Java / Spring Boot / Maven / Gradle
+target/
+build/
+*.class
+*.jar
+*.war
+.gradle/
+
+# C / C++
+*.o
+*.out
+*.exe
+*.obj
+*.dll
+*.so
+*.dylib
+cmake-build-*/
+
+# Frontend / Node
+node_modules/
+dist/
