@@ -1,0 +1,24 @@
+{
+  "sucesso": true,
+  "mensagem_final": "Objetivo alcançado com sucesso!",
+  "passos": [
+    {
+      "passo": 1,
+      "comando": "AVANCAR",
+      "x": 1,
+      "y": 0,
+      "direcao": "LESTE",
+      "colisao": false,
+      "descricao_acessivel": "Passo 1: Avançou para a coluna 2, linha 1. Caminho livre à frente."
+    },
+    {
+      "passo": 2,
+      "comando": "AVANCAR",
+      "x": 2,
+      "y": 0,
+      "direcao": "LESTE",
+      "colisao": false,
+      "descricao_acessivel": "Passo 2: Avançou para a coluna 3, linha 1. Você chegou ao objetivo!"
+    }
+  ]
+}

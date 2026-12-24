@@ -1,0 +1,13 @@
+{
+  "mapa": {
+    "largura": 5,
+    "altura": 5,
+    "inicio": { "x": 0, "y": 0, "direcao": "LESTE" },
+    "objetivo": { "x": 2, "y": 0 },
+    "paredes": [
+      { "x": 1, "y": 1 },
+      { "x": 3, "y": 2 }
+    ]
+  },
+  "comandos": ["AVANCAR", "AVANCAR"]
+}
