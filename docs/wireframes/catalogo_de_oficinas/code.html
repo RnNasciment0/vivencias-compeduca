@@ -1,0 +1,474 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo de Oficinas — Vivências CompEduca</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#006A63',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#99EFE5',
+        'light-on-secondary-container': '#003733',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCF',
+        'light-on-tertiary-container': '#390C00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9FF',
+        'light-on-background': '#141B2B',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#141B2B',
+        'light-surface-container-low': '#F1F3FF',
+        'light-surface-container': '#E9EDFF',
+        'light-surface-container-high': '#E1E8FD',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#5B5E6D',
+        'light-outline-variant': '#C4C5D7',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Schibsted Grotesk"', 'sans-serif'],
+        'headline': ['"Schibsted Grotesk"', 'sans-serif'],
+        'title': ['"Schibsted Grotesk"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Schibsted Grotesk"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'mono-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'panel-focus': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-focus': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-focus': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-light-background text-light-on-background font-body flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <a href="#conteudo-principal" class="sr-only focus:not-sr-only focus:fixed focus:top-sm focus:left-sm focus:z-50 focus:px-md focus:py-sm focus:bg-light-primary focus:text-light-on-primary focus:rounded focus:font-label focus:text-label-lg focus:outline focus:outline-[3px] focus:outline-offset-2 focus:outline-light-primary">
+    Pular para o conteúdo principal
+  </a>
+
+  <!-- App Shell Header -->
+  <header class="bg-light-surface border-b-2 border-light-outline-variant sticky top-0 z-30">
+    <div class="max-w-[1280px] mx-auto px-lg py-md flex flex-wrap items-center justify-between gap-lg">
+      <a href="../catalogo-oficinas/CatalogoDeOficinas.html" class="inline-flex items-center gap-sm rounded px-xs py-xs focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+        <span class="inline-flex items-center justify-center w-[36px] h-[36px] rounded bg-light-primary text-light-on-primary" aria-hidden="true">
+          <span class="material-symbols-outlined text-[22px]">accessibility_new</span>
+        </span>
+        <span class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Vivências CompEduca</span>
+      </a>
+
+      <nav aria-label="Navegação principal" class="flex flex-wrap items-center gap-sm">
+        <a href="../catalogo-oficinas/CatalogoDeOficinas.html" aria-current="page" class="inline-flex items-center gap-xs px-md py-sm min-h-[44px] rounded bg-light-primary text-light-on-primary font-label text-label-lg focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-light-primary" data-design-text-token="label-lg">
+          Catálogo de Oficinas
+        </a>
+        <a href="../kit-firmware/KitDeFirmware.html" class="inline-flex items-center gap-xs px-md py-sm min-h-[44px] rounded bg-light-surface text-light-on-surface border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-light-primary" data-design-text-token="label-lg">
+          Kit de Firmware
+        </a>
+        <a href="../desafio-logica/DesafioDeLogicaAcessivel.html" class="inline-flex items-center gap-xs px-md py-sm min-h-[44px] rounded bg-light-surface text-light-on-surface border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-light-primary" data-design-text-token="label-lg">
+          Desafios de Lógica
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo-principal" class="flex-1 max-w-[1280px] w-full mx-auto px-lg py-xl flex flex-col gap-xl">
+
+    <!-- Page Header -->
+    <section aria-labelledby="titulo-catalogo" class="flex flex-col gap-sm border-b-2 border-light-outline-variant pb-lg">
+      <h1 id="titulo-catalogo" class="font-headline text-display-lg text-light-on-surface text-balance" data-design-text-token="display-lg">
+        Catálogo de Oficinas
+      </h1>
+      <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+        Atividades acessíveis de pensamento computacional, cidadania digital e robótica com sucata eletrônica para escolas públicas.
+      </p>
+    </section>
+
+    <!-- Search & Filters Bar -->
+    <section aria-label="Busca e filtros de oficinas" class="bg-light-surface border-2 border-light-outline-variant rounded-md p-lg">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-md items-end">
+        <!-- Search Input -->
+        <div class="md:col-span-5">
+          <label data-component-id="input-field-search" data-component-type="input-field" data-component-variant="search" class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Buscar oficina</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant absolute left-md pointer-events-none" aria-hidden="true">search</span>
+              <input id="filtro-busca" type="search" placeholder="Ex.: Arduino, semáforo, desplugada..." class="w-full min-h-[44px] pl-[44px] pr-md py-sm rounded bg-light-surface text-light-on-surface border-2 border-light-outline font-body text-body-md placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-0 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            </div>
+          </label>
+        </div>
+
+        <!-- Filter: Tipo -->
+        <div class="md:col-span-2">
+          <label for="filtro-tipo" class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Tipo</span>
+            <select id="filtro-tipo" class="w-full min-h-[44px] px-md py-sm rounded bg-light-surface text-light-on-surface border-2 border-light-outline font-body text-body-md focus:border-light-primary focus:ring-0 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <option value="todas">Todas</option>
+              <option value="Plugada">Plugada</option>
+              <option value="Desplugada">Desplugada</option>
+            </select>
+          </label>
+        </div>
+
+        <!-- Filter: Faixa etária -->
+        <div class="md:col-span-2">
+          <label for="filtro-idade" class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Faixa etária</span>
+            <select id="filtro-idade" class="w-full min-h-[44px] px-md py-sm rounded bg-light-surface text-light-on-surface border-2 border-light-outline font-body text-body-md focus:border-light-primary focus:ring-0 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <option value="todas">Todas</option>
+              <option value="10-12">10 a 12 anos</option>
+              <option value="13-14">13 a 14 anos</option>
+            </select>
+          </label>
+        </div>
+
+        <!-- Filter: Nível de acessibilidade -->
+        <div class="md:col-span-3">
+          <label for="filtro-acessibilidade" class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Nível de acessibilidade</span>
+            <select id="filtro-acessibilidade" class="w-full min-h-[44px] px-md py-sm rounded bg-light-surface text-light-on-surface border-2 border-light-outline font-body text-body-md focus:border-light-primary focus:ring-0 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <option value="todos">Todos os níveis</option>
+              <option value="nvda">Leitor de Tela (NVDA)</option>
+              <option value="contraste">Alto Contraste / Baixa Visão</option>
+              <option value="tatil">Tátil / Sem Tela</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="mt-md pt-md border-t border-light-outline-variant flex items-center justify-between gap-md">
+        <p id="contagem-oficinas" class="font-label text-label-md text-light-on-surface-variant tabular-nums" aria-live="polite" data-design-text-token="label-md">
+          Exibindo 6 oficinas disponíveis
+        </p>
+        <button id="btn-limpar-filtros" type="button" class="hidden inline-flex items-center gap-xs px-md py-xs rounded border border-light-outline bg-light-surface text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-light-primary" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">filter_alt_off</span>
+          Limpar filtros
+        </button>
+      </div>
+    </section>
+
+    <!-- Workshop Cards Grid -->
+    <section aria-label="Lista de oficinas">
+      <div id="grade-oficinas" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg items-stretch">
+
+        <!-- Card 1 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-tipo="Plugada" data-idade="13-14" data-acessibilidade="nvda" data-texto="semáforo sonoro acessível arduino led buzzer" class="oficina-card bg-light-surface border-2 border-light-outline-variant rounded-md p-lg flex flex-col justify-between gap-lg h-full">
+          <div class="flex flex-col gap-md">
+            <header class="flex items-center justify-between gap-sm">
+              <span class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-light-secondary-container text-light-on-secondary-container border border-light-secondary font-label text-label-md" data-design-text-token="label-md">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">memory</span>
+                Plugada
+              </span>
+              <span class="inline-flex items-center gap-xs font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">schedule</span>
+                50 min
+              </span>
+            </header>
+            <div class="flex flex-col gap-sm">
+              <h2 class="font-headline text-headline-sm text-light-on-surface text-balance" data-design-text-token="headline-sm">
+                Semáforo Sonoro Acessível com Arduino
+              </h2>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Monte um semáforo com LEDs e buzzer que emite sinais sonoros distintos para travessia segura.
+              </p>
+            </div>
+          </div>
+          <footer class="pt-md border-t border-light-outline-variant">
+            <a href="../pagina-oficina/PaginaDaOficina.html" class="w-full inline-flex items-center justify-center gap-sm px-lg py-sm min-h-[44px] rounded bg-light-primary text-light-on-primary border-2 border-light-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <span data-design-text-token="label-lg">Ver oficina</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </footer>
+        </article>
+
+        <!-- Card 2 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-tipo="Desplugada" data-idade="10-12" data-acessibilidade="tatil" data-texto="algoritmo do recreio sequência decisão cartas desplugada" class="oficina-card bg-light-surface border-2 border-light-outline-variant rounded-md p-lg flex flex-col justify-between gap-lg h-full">
+          <div class="flex flex-col gap-md">
+            <header class="flex items-center justify-between gap-sm">
+              <span class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-light-tertiary-container text-light-on-tertiary-container border border-light-tertiary font-label text-label-md" data-design-text-token="label-md">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">extension</span>
+                Desplugada
+              </span>
+              <span class="inline-flex items-center gap-xs font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">schedule</span>
+                45 min
+              </span>
+            </header>
+            <div class="flex flex-col gap-sm">
+              <h2 class="font-headline text-headline-sm text-light-on-surface text-balance" data-design-text-token="headline-sm">
+                Algoritmo do Recreio: Sequência e Decisão
+              </h2>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Pratique comandos sequenciais e desvios condicionais usando cartões táteis no pátio da escola.
+              </p>
+            </div>
+          </div>
+          <footer class="pt-md border-t border-light-outline-variant">
+            <a href="../pagina-oficina/PaginaDaOficina.html" class="w-full inline-flex items-center justify-center gap-sm px-lg py-sm min-h-[44px] rounded bg-light-primary text-light-on-primary border-2 border-light-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <span data-design-text-token="label-lg">Ver oficina</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </footer>
+        </article>
+
+        <!-- Card 3 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-tipo="Plugada" data-idade="13-14" data-acessibilidade="contraste" data-texto="sensor proximidade ultrassônico mobilidade arduino tinkercad" class="oficina-card bg-light-surface border-2 border-light-outline-variant rounded-md p-lg flex flex-col justify-between gap-lg h-full">
+          <div class="flex flex-col gap-md">
+            <header class="flex items-center justify-between gap-sm">
+              <span class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-light-secondary-container text-light-on-secondary-container border border-light-secondary font-label text-label-md" data-design-text-token="label-md">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">memory</span>
+                Plugada
+              </span>
+              <span class="inline-flex items-center gap-xs font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">schedule</span>
+                60 min
+              </span>
+            </header>
+            <div class="flex flex-col gap-sm">
+              <h2 class="font-headline text-headline-sm text-light-on-surface text-balance" data-design-text-token="headline-sm">
+                Sensor de Proximidade para Bengala Inteligente
+              </h2>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Programe um sensor ultrassônico no Tinkercad e no Arduino para detectar obstáculos à frente.
+              </p>
+            </div>
+          </div>
+          <footer class="pt-md border-t border-light-outline-variant">
+            <a href="../pagina-oficina/PaginaDaOficina.html" class="w-full inline-flex items-center justify-center gap-sm px-lg py-sm min-h-[44px] rounded bg-light-primary text-light-on-primary border-2 border-light-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <span data-design-text-token="label-lg">Ver oficina</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </footer>
+        </article>
+
+        <!-- Card 4 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-tipo="Desplugada" data-idade="10-12" data-acessibilidade="tatil" data-texto="cidadania digital senhas seguras cartões desplugada" class="oficina-card bg-light-surface border-2 border-light-outline-variant rounded-md p-lg flex flex-col justify-between gap-lg h-full">
+          <div class="flex flex-col gap-md">
+            <header class="flex items-center justify-between gap-sm">
+              <span class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-light-tertiary-container text-light-on-tertiary-container border border-light-tertiary font-label text-label-md" data-design-text-token="label-md">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">extension</span>
+                Desplugada
+              </span>
+              <span class="inline-flex items-center gap-xs font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">schedule</span>
+                45 min
+              </span>
+            </header>
+            <div class="flex flex-col gap-sm">
+              <h2 class="font-headline text-headline-sm text-light-on-surface text-balance" data-design-text-token="headline-sm">
+                Cidadania Digital e Senhas Seguras em Cartões
+              </h2>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Explore criptografia básica e proteção de dados pessoais com jogos cooperativos em grupo.
+              </p>
+            </div>
+          </div>
+          <footer class="pt-md border-t border-light-outline-variant">
+            <a href="../pagina-oficina/PaginaDaOficina.html" class="w-full inline-flex items-center justify-center gap-sm px-lg py-sm min-h-[44px] rounded bg-light-primary text-light-on-primary border-2 border-light-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <span data-design-text-token="label-lg">Ver oficina</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </footer>
+        </article>
+
+        <!-- Card 5 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-tipo="Plugada" data-idade="13-14" data-acessibilidade="nvda" data-texto="robótica sustentável sucata eletrônica estação arduino" class="oficina-card bg-light-surface border-2 border-light-outline-variant rounded-md p-lg flex flex-col justify-between gap-lg h-full">
+          <div class="flex flex-col gap-md">
+            <header class="flex items-center justify-between gap-sm">
+              <span class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-light-secondary-container text-light-on-secondary-container border border-light-secondary font-label text-label-md" data-design-text-token="label-md">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">memory</span>
+                Plugada
+              </span>
+              <span class="inline-flex items-center gap-xs font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">schedule</span>
+                60 min
+              </span>
+            </header>
+            <div class="flex flex-col gap-sm">
+              <h2 class="font-headline text-headline-sm text-light-on-surface text-balance" data-design-text-token="headline-sm">
+                Robótica Sustentável com Sucata Eletrônica
+              </h2>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Reaproveite motores de leitores antigos com controle serial compatível com leitor de tela NVDA.
+              </p>
+            </div>
+          </div>
+          <footer class="pt-md border-t border-light-outline-variant">
+            <a href="../pagina-oficina/PaginaDaOficina.html" class="w-full inline-flex items-center justify-center gap-sm px-lg py-sm min-h-[44px] rounded bg-light-primary text-light-on-primary border-2 border-light-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <span data-design-text-token="label-lg">Ver oficina</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </footer>
+        </article>
+
+        <!-- Card 6 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-tipo="Desplugada" data-idade="10-12" data-acessibilidade="contraste" data-texto="labirinto binário fichas alto relevo desplugada" class="oficina-card bg-light-surface border-2 border-light-outline-variant rounded-md p-lg flex flex-col justify-between gap-lg h-full">
+          <div class="flex flex-col gap-md">
+            <header class="flex items-center justify-between gap-sm">
+              <span class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-light-tertiary-container text-light-on-tertiary-container border border-light-tertiary font-label text-label-md" data-design-text-token="label-md">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">extension</span>
+                Desplugada
+              </span>
+              <span class="inline-flex items-center gap-xs font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">schedule</span>
+                50 min
+              </span>
+            </header>
+            <div class="flex flex-col gap-sm">
+              <h2 class="font-headline text-headline-sm text-light-on-surface text-balance" data-design-text-token="headline-sm">
+                Labirinto Binário com Fichas em Alto Relevo
+              </h2>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Decodifique letras e rotas usando peças de papelão em alto contraste e marcação tátil.
+              </p>
+            </div>
+          </div>
+          <footer class="pt-md border-t border-light-outline-variant">
+            <a href="../pagina-oficina/PaginaDaOficina.html" class="w-full inline-flex items-center justify-center gap-sm px-lg py-sm min-h-[44px] rounded bg-light-primary text-light-on-primary border-2 border-light-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <span data-design-text-token="label-lg">Ver oficina</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </footer>
+        </article>
+
+      </div>
+
+      <!-- Empty State -->
+      <div id="estado-vazio" hidden class="bg-light-surface border-2 border-light-outline-variant rounded-md p-xl text-center flex flex-col items-center gap-md mt-lg">
+        <span class="material-symbols-outlined text-[36px] text-light-on-surface-variant" aria-hidden="true">search_off</span>
+        <p class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Nenhuma oficina encontrada</p>
+        <p class="font-body text-body-md text-light-on-surface-variant max-w-md" data-design-text-token="body-md">
+          Tente limpar os filtros ou buscar por outro termo como &#34;Arduino&#34; ou &#34;Desplugada&#34;.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-light-surface border-t-2 border-light-outline-variant mt-2xl">
+    <div class="max-w-[1280px] mx-auto px-lg py-lg flex flex-wrap items-center justify-between gap-md">
+      <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+        Vivências CompEduca — Plataforma educacional acessível (WCAG 2.2 AA).
+      </p>
+      <p class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">
+        Escolas Públicas • Uso Livre
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const busca = document.getElementById('filtro-busca');
+      const tipo = document.getElementById('filtro-tipo');
+      const idade = document.getElementById('filtro-idade');
+      const acess = document.getElementById('filtro-acessibilidade');
+      const cards = Array.from(document.querySelectorAll('.oficina-card'));
+      const contagem = document.getElementById('contagem-oficinas');
+      const vazio = document.getElementById('estado-vazio');
+      const limpar = document.getElementById('btn-limpar-filtros');
+
+      function filtrar() {
+        const q = busca.value.trim().toLowerCase();
+        const t = tipo.value;
+        const i = idade.value;
+        const a = acess.value;
+        let visiveis = 0;
+
+        cards.forEach((card) => {
+          const matchTexto = !q || card.dataset.texto.includes(q);
+          const matchTipo = t === 'todas' || card.dataset.tipo === t;
+          const matchIdade = i === 'todas' || card.dataset.idade === i;
+          const matchAcess = a === 'todos' || card.dataset.acessibilidade === a;
+          const mostrar = matchTexto && matchTipo && matchIdade && matchAcess;
+          card.hidden = !mostrar;
+          if (mostrar) visiveis++;
+        });
+
+        contagem.textContent = visiveis === 1
+          ? 'Exibindo 1 oficina disponível'
+          : `Exibindo ${visiveis} oficinas disponíveis`;
+        vazio.hidden = visiveis > 0;
+        const temFiltro = q !== '' || t !== 'todas' || i !== 'todas' || a !== 'todos';
+        limpar.classList.toggle('hidden', !temFiltro);
+      }
+
+      [busca, tipo, idade, acess].forEach((el) => el.addEventListener('input', filtrar));
+      limpar.addEventListener('click', () => {
+        busca.value = '';
+        tipo.value = 'todas';
+        idade.value = 'todas';
+        acess.value = 'todos';
+        filtrar();
+        busca.focus();
+      });
+    })();
+  </script>
+
+
+</body></html>
