@@ -386,6 +386,7 @@
 </footer>
 
 <script src="js/api.js"></script>
+<script src="js/api.js"></script>
 <script>
   (function () {
     const form = document.getElementById('form-questionario');
@@ -400,6 +401,20 @@
     const confirmacao = document.getElementById('confirmacao-envio');
     const confirmacaoTitulo = document.getElementById('confirmacao-titulo');
     const confirmacaoTexto = document.getElementById('confirmacao-texto');
+
+    // Lê parâmetros vindos da URL (?momento=pre|pos&oficina=...)
+    const params = new URLSearchParams(window.location.search);
+    const momentoUrl = params.get('momento');
+    const oficinaUrl = params.get('oficina');
+
+    if (oficinaUrl) {
+      const existe = Array.from(selectOficina.options).some((opt) => opt.value === oficinaUrl);
+      if (existe) selectOficina.value = oficinaUrl;
+    }
+    if (momentoUrl === 'pre' || momentoUrl === 'pos') {
+      const radioAlvo = form.querySelector(`input[name="momento"][value="${momentoUrl}"]`);
+      if (radioAlvo) radioAlvo.checked = true;
+    }
 
     function obterMomento() {
       const marcado = document.querySelector('input[name="momento"]:checked');
@@ -421,7 +436,7 @@
               : 'inline-flex items-center gap-xs px-md py-xs rounded-sm bg-light-tertiary-container text-light-on-tertiary-container border border-light-tertiary font-label text-label-md';
 
       textoBtnEnviar.textContent = ehPre
-              ? 'Enviar questionário pré-oficina'
+              ? 'Enviar pré-oficina e iniciar atividade'
               : 'Enviar questionário pós-oficina';
 
       subtitulo.textContent = ehPre
@@ -435,8 +450,11 @@
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const momento = obterMomento();
+      const oficinaAtual = selectOficina.value;
+      const urlOficina = `oficina.html?oficina=${encodeURIComponent(oficinaAtual)}`;
+
       const payload = {
-        oficina: selectOficina.value,
+        oficina: oficinaAtual,
         momento,
         escola: document.getElementById('campo-escola').value.trim(),
         turma: document.getElementById('campo-turma').value.trim(),
@@ -457,15 +475,20 @@
         await enviarQuestionario(1, payload);
       }
 
-      confirmacaoTitulo.textContent = momento === 'pre'
-              ? 'Respostas do Pré-Oficina registradas!'
-              : 'Respostas do Pós-Oficina registradas!';
-      confirmacaoTexto.textContent = momento === 'pre'
-              ? 'Tudo pronto para começar a atividade. Bom aprendizado!'
-              : 'Obrigado por contribuir para tornar as oficinas da escola ainda mais acessíveis.';
-
-      confirmacao.hidden = false;
-      confirmacao.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      if (momento === 'pre') {
+        confirmacaoTitulo.textContent = 'Pré-Oficina registrado! Redirecionando para a oficina...';
+        confirmacaoTexto.innerHTML = `Se não redirecionar automaticamente, <a href="${urlOficina}" class="underline font-bold">clique aqui para abrir a oficina</a>.`;
+        confirmacao.hidden = false;
+        confirmacao.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        setTimeout(() => {
+          window.location.href = urlOficina;
+        }, 1800);
+      } else {
+        confirmacaoTitulo.textContent = 'Respostas do Pós-Oficina registradas!';
+        confirmacaoTexto.innerHTML = 'Obrigado por contribuir para tornar as oficinas da escola ainda mais acessíveis. <a href="index.html" class="underline font-bold">Voltar ao catálogo de oficinas</a>.';
+        confirmacao.hidden = false;
+        confirmacao.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
     });
 
     atualizarModo();
