@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Questionário Pré/Pós-Oficina — Vivências CompEduca</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    /** @type {import('tailwindcss').Config} */
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'success': '#166534',
+            'on-success': '#FFFFFF',
+            'success-container': '#DCFCE7',
+            'on-success-container': '#14532D',
+            'warning': '#92400E',
+            'on-warning': '#FFFFFF',
+            'warning-container': '#FEF3C7',
+            'on-warning-container': '#78350F',
+            'light-primary': '#0037B0',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#1D4ED8',
+            'light-on-primary-container': '#FFFFFF',
+            'light-secondary': '#006A63',
+            'light-on-secondary': '#FFFFFF',
+            'light-secondary-container': '#99EFE5',
+            'light-on-secondary-container': '#003733',
+            'light-tertiary': '#7F2500',
+            'light-on-tertiary': '#FFFFFF',
+            'light-tertiary-container': '#FFDBCF',
+            'light-on-tertiary-container': '#390C00',
+            'light-error': '#BA1A1A',
+            'light-on-error': '#FFFFFF',
+            'light-error-container': '#FFDAD6',
+            'light-on-error-container': '#93000A',
+            'light-background': '#F9F9FF',
+            'light-on-background': '#141B2B',
+            'light-surface': '#FFFFFF',
+            'light-on-surface': '#141B2B',
+            'light-surface-container-low': '#F1F3FF',
+            'light-surface-container': '#E9EDFF',
+            'light-surface-container-high': '#E1E8FD',
+            'light-on-surface-variant': '#434655',
+            'light-outline': '#5B5E6D',
+            'light-outline-variant': '#C4C5D7',
+          },
+          borderRadius: {
+            'sm': '4px',
+            'DEFAULT': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'full': '9999px',
+          },
+          spacing: {
+            'xs': '4px',
+            'sm': '8px',
+            'md': '16px',
+            'lg': '24px',
+            'xl': '32px',
+            '2xl': '48px',
+          },
+          fontFamily: {
+            'display': ['"Schibsted Grotesk"', 'sans-serif'],
+            'headline': ['"Schibsted Grotesk"', 'sans-serif'],
+            'title': ['"Schibsted Grotesk"', 'sans-serif'],
+            'body': ['"Lato"', 'sans-serif'],
+            'label': ['"Schibsted Grotesk"', 'sans-serif'],
+            'mono': ['"Source Code Pro"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '700' }],
+            'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+            'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+            'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+            'mono-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+            'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+          },
+          transitionDuration: {
+            'state-change': '100ms',
+            'panel-focus': '150ms',
+          },
+          transitionDelay: {
+            'state-change': '0ms',
+            'panel-focus': '0ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'panel-focus': 'cubic-bezier(0.2, 0, 0, 1)',
+          },
+        },
+      },
+    };
+    if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="min-h-screen bg-light-background text-light-on-background font-body flex flex-col">
+
+<a href="#conteudo-principal" class="sr-only focus:not-sr-only focus:fixed focus:top-sm focus:left-sm focus:z-50 focus:px-md focus:py-sm focus:bg-light-primary focus:text-light-on-primary focus:rounded focus:font-label focus:text-label-lg focus:outline focus:outline-[3px] focus:outline-offset-2 focus:outline-light-primary">
+  Pular para o conteúdo principal
+</a>
+
+<!-- Cabeçalho padrão -->
+<header class="bg-light-surface border-b-2 border-light-outline-variant sticky top-0 z-30">
+  <div class="max-w-[1280px] mx-auto px-lg py-md flex flex-wrap items-center justify-between gap-lg">
+    <a href="index.html" class="inline-flex items-center gap-sm rounded px-xs py-xs focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+        <span class="inline-flex items-center justify-center w-[36px] h-[36px] rounded bg-light-primary text-light-on-primary" aria-hidden="true">
+          <span class="material-symbols-outlined text-[22px]">accessibility_new</span>
+        </span>
+      <span class="font-headline text-headline-sm text-light-on-surface">Vivências CompEduca</span>
+    </a>
+
+    <nav aria-label="Navegação principal" class="flex flex-wrap items-center gap-sm">
+      <a href="index.html" class="inline-flex items-center gap-xs px-md py-sm min-h-[44px] rounded bg-light-surface text-light-on-surface border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+        Catálogo de Oficinas
+      </a>
+      <a href="firmware.html" class="inline-flex items-center gap-xs px-md py-sm min-h-[44px] rounded bg-light-surface text-light-on-surface border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+        Kit de Firmware
+      </a>
+      <a href="desafio.html" class="inline-flex items-center gap-xs px-md py-sm min-h-[44px] rounded bg-light-surface text-light-on-surface border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+        Desafios de Lógica
+      </a>
+      <a href="questionario.html" aria-current="page" class="inline-flex items-center gap-xs px-md py-sm min-h-[44px] rounded bg-light-primary text-light-on-primary font-label text-label-lg focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+        Questionários
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo-principal" class="flex-1 max-w-[1280px] w-full mx-auto px-lg py-xl flex flex-col gap-xl">
+
+  <!-- Título e navegação de retorno -->
+  <section aria-labelledby="titulo-questionario" class="flex flex-col gap-md border-b-2 border-light-outline-variant pb-lg">
+    <div class="flex flex-wrap items-center gap-sm">
+      <a href="oficina.html" class="inline-flex items-center gap-xs px-md py-sm min-h-[44px] rounded bg-light-surface text-light-primary border-2 border-light-primary font-label text-label-lg hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        Voltar para a oficina
+      </a>
+      <span id="badge-momento" class="inline-flex items-center gap-xs px-md py-xs rounded-sm bg-light-secondary-container text-light-on-secondary-container border border-light-secondary font-label text-label-md">
+          Modo atual: Pré-oficina
+        </span>
+    </div>
+
+    <h1 id="titulo-questionario" class="font-headline text-display-lg text-light-on-surface text-balance">
+      Questionário Pré-Oficina
+    </h1>
+    <p id="subtitulo-oficina" aria-live="polite" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+      Oficina: Semáforo Sonoro Acessível com Arduino • Responda antes da atividade prática para conhecermos seu ponto de partida e necessidades de acessibilidade.
+    </p>
+  </section>
+
+  <form id="form-questionario" class="max-w-3xl w-full flex flex-col gap-xl" novalidate>
+
+    <!-- Seletor de oficina -->
+    <section aria-labelledby="titulo-seletor-oficina" class="bg-light-surface border-2 border-light-outline-variant rounded-md p-lg flex flex-col gap-sm">
+      <label for="select-oficina" id="titulo-seletor-oficina" class="font-headline text-headline-sm text-light-on-surface">
+        Selecione a oficina
+      </label>
+      <select id="select-oficina" class="w-full min-h-[44px] px-md py-sm rounded bg-light-surface text-light-on-surface border-2 border-light-outline font-body text-body-md focus:border-light-primary focus:ring-0 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+        <option value="Semáforo Sonoro Acessível com Arduino">Semáforo Sonoro Acessível com Arduino</option>
+        <option value="Algoritmo do Recreio: Sequência e Decisão">Algoritmo do Recreio: Sequência e Decisão</option>
+        <option value="Sensor de Proximidade para Bengala Inteligente">Sensor de Proximidade para Bengala Inteligente</option>
+        <option value="Cidadania Digital e Senhas Seguras em Cartões">Cidadania Digital e Senhas Seguras em Cartões</option>
+        <option value="Robótica Sustentável com Sucata Eletrônica">Robótica Sustentável com Sucata Eletrônica</option>
+        <option value="Labirinto Binário com Fichas em Alto Relevo">Labirinto Binário com Fichas em Alto Relevo</option>
+      </select>
+    </section>
+
+    <!-- 1. Momento da aplicação (alterna os blocos abaixo) -->
+    <fieldset class="bg-light-surface border-2 border-light-outline-variant rounded-md p-lg">
+      <legend class="float-left w-full font-headline text-headline-sm text-light-on-surface mb-md">
+        1. Momento da aplicação
+      </legend>
+      <div class="clear-both grid grid-cols-1 sm:grid-cols-2 gap-md">
+        <label class="flex items-center gap-md p-md rounded border-2 border-light-outline bg-light-surface cursor-pointer hover:bg-light-surface-container-low">
+          <input type="radio" name="momento" value="pre" checked class="w-[20px] h-[20px] border-2 border-light-outline text-light-primary focus:ring-0 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+          <span class="font-label text-label-lg text-light-on-surface">Pré-oficina (antes da prática)</span>
+        </label>
+        <label class="flex items-center gap-md p-md rounded border-2 border-light-outline bg-light-surface cursor-pointer hover:bg-light-surface-container-low">
+          <input type="radio" name="momento" value="pos" class="w-[20px] h-[20px] border-2 border-light-outline text-light-primary focus:ring-0 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+          <span class="font-label text-label-lg text-light-on-surface">Pós-oficina (após a prática)</span>
+        </label>
+      </div>
+    </fieldset>
+
+    <!-- 2. Identificação opcional (comum aos dois) -->
+    <section aria-labelledby="titulo-identificacao" class="bg-light-surface border-2 border-light-outline-variant rounded-md p-lg flex flex-col gap-md">
+      <h2 id="titulo-identificacao" class="font-headline text-headline-sm text-light-on-surface">
+        2. Identificação da turma (opcional)
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-md text-light-on-surface">Escola ou laboratório</span>
+          <input id="campo-escola" type="text" placeholder="Ex.: E.E. Prof. Paulo Freire" class="w-full min-h-[44px] px-md py-sm rounded bg-light-surface text-light-on-surface border-2 border-light-outline font-body text-body-md placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-0 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+        </label>
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-md text-light-on-surface">Turma / Ano</span>
+          <input id="campo-turma" type="text" placeholder="Ex.: 8º Ano A" class="w-full min-h-[44px] px-md py-sm rounded bg-light-surface text-light-on-surface border-2 border-light-outline font-body text-body-md placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-0 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+        </label>
+      </div>
+    </section>
+
+    <!-- ===================================== -->
+    <!-- BLOCO PRÉ-OFICINA (diagnóstico)       -->
+    <!-- ===================================== -->
+    <div id="bloco-pre" class="flex flex-col gap-xl">
+
+      <fieldset class="bg-light-surface border-2 border-light-outline-variant rounded-md p-lg">
+        <legend class="float-left w-full font-headline text-headline-sm text-light-on-surface mb-md">
+          3. Você já teve algum contato com este tema antes de hoje?
+        </legend>
+        <div class="clear-both flex flex-col gap-sm">
+          <label class="flex items-start gap-md p-sm rounded border border-light-outline-variant bg-light-surface cursor-pointer hover:bg-light-surface-container-low">
+            <input type="radio" name="pre_contato" value="nunca" class="mt-xs w-[20px] h-[20px] border-2 border-light-outline text-light-primary focus:ring-0 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span class="font-body text-body-md text-light-on-surface">Não, é a minha primeira vez.</span>
+          </label>
+          <label class="flex items-start gap-md p-sm rounded border border-light-outline-variant bg-light-surface cursor-pointer hover:bg-light-surface-container-low">
+            <input type="radio" name="pre_contato" value="ouvi_falar" class="mt-xs w-[20px] h-[20px] border-2 border-light-outline text-light-primary focus:ring-0 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span class="font-body text-body-md text-light-on-surface">Já ouvi falar, mas nunca coloquei em prática.</span>
+          </label>
+          <label class="flex items-start gap-md p-sm rounded border border-light-outline-variant bg-light-surface cursor-pointer hover:bg-light-surface-container-low">
+            <input type="radio" name="pre_contato" value="ja_pratiquei" class="mt-xs w-[20px] h-[20px] border-2 border-light-outline text-light-primary focus:ring-0 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span class="font-body text-body-md text-light-on-surface">Sim, já fiz atividades parecidas na escola ou em casa.</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset class="bg-light-surface border-2 border-light-outline-variant rounded-md p-lg">
+        <legend class="float-left w-full font-headline text-headline-sm text-light-on-surface mb-md">
+          4. Antes da oficina, quão confiante você se sente para participar da atividade?
+        </legend>
+        <div class="clear-both grid grid-cols-1 sm:grid-cols-2 gap-sm">
+          <label class="flex items-center gap-md p-sm rounded border border-light-outline-variant bg-light-surface cursor-pointer hover:bg-light-surface-container-low">
+            <input type="radio" name="pre_confianca" value="1" class="w-[20px] h-[20px] border-2 border-light-outline text-light-primary focus:ring-0 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span class="font-body text-body-md text-light-on-surface">1 — Preciso de bastante apoio</span>
+          </label>
+          <label class="flex items-center gap-md p-sm rounded border border-light-outline-variant bg-light-surface cursor-pointer hover:bg-light-surface-container-low">
+            <input type="radio" name="pre_confianca" value="2" class="w-[20px] h-[20px] border-2 border-light-outline text-light-primary focus:ring-0 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span class="font-body text-body-md text-light-on-surface">2 — Consigo com um roteiro</span>
+          </label>
+          <label class="flex items-center gap-md p-sm rounded border border-light-outline-variant bg-light-surface cursor-pointer hover:bg-light-surface-container-low">
+            <input type="radio" name="pre_confianca" value="3" class="w-[20px] h-[20px] border-2 border-light-outline text-light-primary focus:ring-0 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span class="font-body text-body-md text-light-on-surface">3 — Confiante em grupo</span>
+          </label>
+          <label class="flex items-center gap-md p-sm rounded border border-light-outline-variant bg-light-surface cursor-pointer hover:bg-light-surface-container-low">
+            <input type="radio" name="pre_confianca" value="4" class="w-[20px] h-[20px] border-2 border-light-outline text-light-primary focus:ring-0 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span class="font-body text-body-md text-light-on-surface">4 — Muito confiante</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <section aria-labelledby="titulo-pre-expectativa" class="bg-light-surface border-2 border-light-outline-variant rounded-md p-lg flex flex-col gap-sm">
+        <label for="campo-pre-expectativa" id="titulo-pre-expectativa" class="font-headline text-headline-sm text-light-on-surface">
+          5. O que você espera aprender ou precisa de adaptação para participar melhor? (opcional)
+        </label>
+        <textarea id="campo-pre-expectativa" rows="3" placeholder="Ex.: Gostaria de material com fonte maior, uso do NVDA, explicação passo a passo..." class="w-full p-md rounded bg-light-surface text-light-on-surface border-2 border-light-outline font-body text-body-md placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-0 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-light-primary"></textarea>
+      </section>
+
+    </div>
+
+    <!-- ===================================== -->
+    <!-- BLOCO PÓS-OFICINA (avaliação/impacto) -->
+    <!-- ===================================== -->
+    <div id="bloco-pos" hidden class="flex flex-col gap-xl">
+
+      <fieldset class="bg-light-surface border-2 border-light-outline-variant rounded-md p-lg">
+        <legend class="float-left w-full font-headline text-headline-sm text-light-on-surface mb-md">
+          3. Por que o semáforo da oficina usa um buzzer além dos LEDs?
+        </legend>
+        <div class="clear-both flex flex-col gap-sm">
+          <label class="flex items-start gap-md p-sm rounded border border-light-outline-variant bg-light-surface cursor-pointer hover:bg-light-surface-container-low">
+            <input type="radio" name="pos_conceito" value="a" class="mt-xs w-[20px] h-[20px] border-2 border-light-outline text-light-primary focus:ring-0 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span class="font-body text-body-md text-light-on-surface">Para oferecer sinalização sonora acessível a pessoas cegas ou com baixa visão.</span>
+          </label>
+          <label class="flex items-start gap-md p-sm rounded border border-light-outline-variant bg-light-surface cursor-pointer hover:bg-light-surface-container-low">
+            <input type="radio" name="pos_conceito" value="b" class="mt-xs w-[20px] h-[20px] border-2 border-light-outline text-light-primary focus:ring-0 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span class="font-body text-body-md text-light-on-surface">Apenas para economizar energia da placa Arduino Uno.</span>
+          </label>
+          <label class="flex items-start gap-md p-sm rounded border border-light-outline-variant bg-light-surface cursor-pointer hover:bg-light-surface-container-low">
+            <input type="radio" name="pos_conceito" value="c" class="mt-xs w-[20px] h-[20px] border-2 border-light-outline text-light-primary focus:ring-0 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span class="font-body text-body-md text-light-on-surface">Ainda não sei responder.</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset class="bg-light-surface border-2 border-light-outline-variant rounded-md p-lg">
+        <legend class="float-left w-full font-headline text-headline-sm text-light-on-surface mb-md">
+          4. Após a prática, quão confiante você se sente para explicar ou montar algo parecido?
+        </legend>
+        <div class="clear-both grid grid-cols-1 sm:grid-cols-2 gap-sm">
+          <label class="flex items-center gap-md p-sm rounded border border-light-outline-variant bg-light-surface cursor-pointer hover:bg-light-surface-container-low">
+            <input type="radio" name="pos_confianca" value="1" class="w-[20px] h-[20px] border-2 border-light-outline text-light-primary focus:ring-0 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span class="font-body text-body-md text-light-on-surface">1 — Preciso de bastante apoio</span>
+          </label>
+          <label class="flex items-center gap-md p-sm rounded border border-light-outline-variant bg-light-surface cursor-pointer hover:bg-light-surface-container-low">
+            <input type="radio" name="pos_confianca" value="2" class="w-[20px] h-[20px] border-2 border-light-outline text-light-primary focus:ring-0 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span class="font-body text-body-md text-light-on-surface">2 — Consigo com um roteiro</span>
+          </label>
+          <label class="flex items-center gap-md p-sm rounded border border-light-outline-variant bg-light-surface cursor-pointer hover:bg-light-surface-container-low">
+            <input type="radio" name="pos_confianca" value="3" class="w-[20px] h-[20px] border-2 border-light-outline text-light-primary focus:ring-0 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span class="font-body text-body-md text-light-on-surface">3 — Confiante em grupo</span>
+          </label>
+          <label class="flex items-center gap-md p-sm rounded border border-light-outline-variant bg-light-surface cursor-pointer hover:bg-light-surface-container-low">
+            <input type="radio" name="pos_confianca" value="4" class="w-[20px] h-[20px] border-2 border-light-outline text-light-primary focus:ring-0 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span class="font-body text-body-md text-light-on-surface">4 — Muito confiante</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset class="bg-light-surface border-2 border-light-outline-variant rounded-md p-lg">
+        <legend class="float-left w-full font-headline text-headline-sm text-light-on-surface mb-md">
+          5. Os materiais da oficina foram acessíveis e fáceis de usar?
+        </legend>
+        <div class="clear-both flex flex-col gap-sm">
+          <label class="flex items-start gap-md p-sm rounded border border-light-outline-variant bg-light-surface cursor-pointer hover:bg-light-surface-container-low">
+            <input type="radio" name="pos_acessibilidade" value="sim" class="mt-xs w-[20px] h-[20px] border-2 border-light-outline text-light-primary focus:ring-0 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span class="font-body text-body-md text-light-on-surface">Sim, consegui acompanhar tudo sem barreiras.</span>
+          </label>
+          <label class="flex items-start gap-md p-sm rounded border border-light-outline-variant bg-light-surface cursor-pointer hover:bg-light-surface-container-low">
+            <input type="radio" name="pos_acessibilidade" value="parcial" class="mt-xs w-[20px] h-[20px] border-2 border-light-outline text-light-primary focus:ring-0 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span class="font-body text-body-md text-light-on-surface">Em parte, tive alguma dificuldade com os materiais ou instruções.</span>
+          </label>
+          <label class="flex items-start gap-md p-sm rounded border border-light-outline-variant bg-light-surface cursor-pointer hover:bg-light-surface-container-low">
+            <input type="radio" name="pos_acessibilidade" value="nao" class="mt-xs w-[20px] h-[20px] border-2 border-light-outline text-light-primary focus:ring-0 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span class="font-body text-body-md text-light-on-surface">Não, precisei de ajuda extra para acessar a atividade.</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <section aria-labelledby="titulo-pos-sugestoes" class="bg-light-surface border-2 border-light-outline-variant rounded-md p-lg flex flex-col gap-sm">
+        <label for="campo-pos-sugestoes" id="titulo-pos-sugestoes" class="font-headline text-headline-sm text-light-on-surface">
+          6. O que funcionou bem e o que pode ser melhorado na oficina? (opcional)
+        </label>
+        <textarea id="campo-pos-sugestoes" rows="3" placeholder="Conte sua experiência com a prática, os materiais e a acessibilidade..." class="w-full p-md rounded bg-light-surface text-light-on-surface border-2 border-light-outline font-body text-body-md placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-0 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-light-primary"></textarea>
+      </section>
+
+    </div>
+
+    <!-- Banner de confirmação -->
+    <div id="confirmacao-envio" hidden role="status" aria-live="polite" class="bg-success-container text-on-success-container border-2 border-success rounded-md p-lg flex items-start gap-md">
+      <span class="material-symbols-outlined text-[24px] shrink-0" aria-hidden="true">check_circle</span>
+      <div class="flex flex-col gap-xs">
+        <p id="confirmacao-titulo" class="font-headline text-title-md">Respostas registradas com sucesso!</p>
+        <p id="confirmacao-texto" class="font-body text-body-md">Obrigado por contribuir para tornar as oficinas da escola mais acessíveis.</p>
+      </div>
+    </div>
+
+    <!-- Botão de envio -->
+    <div class="flex flex-wrap items-center gap-md">
+      <button id="btn-enviar" type="submit" class="inline-flex items-center justify-center gap-sm px-xl py-md min-h-[52px] rounded bg-light-primary text-light-on-primary border-2 border-light-primary font-label text-label-lg hover:bg-light-primary-container focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">send</span>
+        <span id="texto-btn-enviar">Enviar questionário pré-oficina</span>
+      </button>
+    </div>
+
+  </form>
+
+</main>
+
+<footer class="bg-light-surface border-t-2 border-light-outline-variant mt-2xl">
+  <div class="max-w-[1280px] mx-auto px-lg py-lg flex flex-wrap items-center justify-between gap-md">
+    <p class="font-body text-body-md text-light-on-surface-variant">
+      Vivências CompEduca — Plataforma educacional acessível (WCAG 2.2 AA).
+    </p>
+    <p class="font-mono text-mono-sm text-light-on-surface-variant">
+      Escolas Públicas • Uso Livre
+    </p>
+  </div>
+</footer>
+
+<script src="js/api.js"></script>
+<script>
+  (function () {
+    const form = document.getElementById('form-questionario');
+    const radiosMomento = document.querySelectorAll('input[name="momento"]');
+    const blocoPre = document.getElementById('bloco-pre');
+    const blocoPos = document.getElementById('bloco-pos');
+    const titulo = document.getElementById('titulo-questionario');
+    const badge = document.getElementById('badge-momento');
+    const subtitulo = document.getElementById('subtitulo-oficina');
+    const selectOficina = document.getElementById('select-oficina');
+    const textoBtnEnviar = document.getElementById('texto-btn-enviar');
+    const confirmacao = document.getElementById('confirmacao-envio');
+    const confirmacaoTitulo = document.getElementById('confirmacao-titulo');
+    const confirmacaoTexto = document.getElementById('confirmacao-texto');
+
+    function obterMomento() {
+      const marcado = document.querySelector('input[name="momento"]:checked');
+      return marcado ? marcado.value : 'pre';
+    }
+
+    function atualizarModo() {
+      const momento = obterMomento();
+      const ehPre = momento === 'pre';
+
+      blocoPre.hidden = !ehPre;
+      blocoPos.hidden = ehPre;
+      confirmacao.hidden = true;
+
+      titulo.textContent = ehPre ? 'Questionário Pré-Oficina' : 'Questionário Pós-Oficina';
+      badge.textContent = ehPre ? 'Modo atual: Pré-oficina' : 'Modo atual: Pós-oficina';
+      badge.className = ehPre
+              ? 'inline-flex items-center gap-xs px-md py-xs rounded-sm bg-light-secondary-container text-light-on-secondary-container border border-light-secondary font-label text-label-md'
+              : 'inline-flex items-center gap-xs px-md py-xs rounded-sm bg-light-tertiary-container text-light-on-tertiary-container border border-light-tertiary font-label text-label-md';
+
+      textoBtnEnviar.textContent = ehPre
+              ? 'Enviar questionário pré-oficina'
+              : 'Enviar questionário pós-oficina';
+
+      subtitulo.textContent = ehPre
+              ? `Oficina: ${selectOficina.value} • Responda antes da atividade prática para conhecermos seu ponto de partida e necessidades de acessibilidade.`
+              : `Oficina: ${selectOficina.value} • Responda após a atividade prática para avaliar o que você aprendeu e a acessibilidade dos materiais.`;
+    }
+
+    radiosMomento.forEach((r) => r.addEventListener('change', atualizarModo));
+    selectOficina.addEventListener('change', atualizarModo);
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const momento = obterMomento();
+      const payload = {
+        oficina: selectOficina.value,
+        momento,
+        escola: document.getElementById('campo-escola').value.trim(),
+        turma: document.getElementById('campo-turma').value.trim(),
+      };
+
+      if (momento === 'pre') {
+        payload.contato = form.querySelector('input[name="pre_contato"]:checked')?.value || null;
+        payload.confianca = form.querySelector('input[name="pre_confianca"]:checked')?.value || null;
+        payload.expectativa = document.getElementById('campo-pre-expectativa').value.trim();
+      } else {
+        payload.conceito = form.querySelector('input[name="pos_conceito"]:checked')?.value || null;
+        payload.confianca = form.querySelector('input[name="pos_confianca"]:checked')?.value || null;
+        payload.acessibilidade = form.querySelector('input[name="pos_acessibilidade"]:checked')?.value || null;
+        payload.sugestoes = document.getElementById('campo-pos-sugestoes').value.trim();
+      }
+
+      if (typeof enviarQuestionario === 'function') {
+        await enviarQuestionario(1, payload);
+      }
+
+      confirmacaoTitulo.textContent = momento === 'pre'
+              ? 'Respostas do Pré-Oficina registradas!'
+              : 'Respostas do Pós-Oficina registradas!';
+      confirmacaoTexto.textContent = momento === 'pre'
+              ? 'Tudo pronto para começar a atividade. Bom aprendizado!'
+              : 'Obrigado por contribuir para tornar as oficinas da escola ainda mais acessíveis.';
+
+      confirmacao.hidden = false;
+      confirmacao.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+
+    atualizarModo();
+  })();
+</script>
+
+</body>
+</html>
