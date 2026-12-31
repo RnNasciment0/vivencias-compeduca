@@ -16,3 +16,9 @@ Certifique-se de ter o **Docker Desktop** aberto no computador e execute na raiz
 
 ```bash
 docker compose up -d
+
+
+## Arquitetura
+
+O backend segue uma arquitetura de **Monólito Modular**, mantendo `frontend/` e `engine-cpp/` desacoplados.
+Consulte a decisão completa e o diagrama em [docs/adr/001-monolito-modular.md](docs/adr/001-monolito-modular.md).
